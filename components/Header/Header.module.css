@@ -1,0 +1,154 @@
+/* ---------- Header ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100; /* above the wardrobe so Close stays tappable */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  color: var(--ink);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.desktopNav { display: none; gap: 2.5rem; }
+
+.link {
+  position: relative;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--linen);
+  text-decoration: none;
+  padding-bottom: 4px;
+}
+/* micro-interaction: underline draws in from the left */
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1px;
+  background: var(--taupe);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link:hover::after { transform: scaleX(1); }
+
+.trigger {
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--linen);
+  background: none;
+  border: 0;
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .header { padding: 1.75rem 3rem; }
+  .desktopNav { display: flex; }
+  .trigger { display: none; }
+}
+
+/* ---------- Wardrobe (mobile only) ---------- */
+.wardrobe {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  perspective: 1400px; /* gives the doors real depth when they rotate */
+  visibility: hidden;
+}
+
+@media (min-width: 768px) {
+  .wardrobe { display: none; }
+}
+
+.interior {
+  position: absolute;
+  inset: 0;
+  background: var(--sand);
+  padding: 24vh 1.5rem 0;
+  box-shadow: inset 0 0 140px rgba(20, 23, 28, 0.2);
+}
+
+/* the clothes rail */
+.rail {
+  height: 5px;
+  background: var(--taupe);
+  border-radius: 3px;
+}
+
+.hangers {
+  display: flex;
+  justify-content: space-around;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hanger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0; /* swing from the rail */
+}
+
+/* the hook */
+.hanger::before {
+  content: "";
+  width: 1px;
+  height: 56px;
+  background: var(--taupe);
+}
+
+/* the "garment": vertical text hanging like a coat */
+.hanger a {
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  background: var(--linen);
+  padding: 1.4rem 0.7rem;
+  text-decoration: none;
+}
+
+/* the doors */
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--linen);
+  backface-visibility: hidden; /* vanish once rotated past 90° */
+  box-shadow: inset 0 0 0 1px var(--taupe);
+}
+.doorLeft  { left: 0;  transform-origin: left center; }
+.doorRight { right: 0; transform-origin: right center; }
+
+/* little brass-style pull on each door */
+.handle {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 64px;
+  background: var(--taupe);
+  transform: translateY(-50%);
+}
+.doorLeft .handle  { right: 1.25rem; }
+.doorRight .handle { left: 1.25rem; }

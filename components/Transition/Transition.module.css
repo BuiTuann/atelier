@@ -1,0 +1,50 @@
+/* Sits above everything, including the header (z-index 100) */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  visibility: hidden; /* GSAP switches this on. While hidden it can't be clicked. */
+}
+
+/* Two Ink doors. The 1px overlap stops a hairline gap between them. */
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(50% + 1px);
+  background: var(--ink);
+  will-change: transform;
+}
+.left  { left: 0; }
+.right {
+  right: 0;
+  border-left: 1px solid var(--taupe); /* the seam where the doors meet */
+}
+
+/* The destination word sits centred on top of both doors */
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* the mask: the word is pushed below this box, then rises into it */
+.mask {
+  overflow: hidden;
+  padding: 0 0.1em 0.15em; /* room for italic overhang and descenders */
+}
+
+.title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 15vw, 12rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--linen);
+}

@@ -1,0 +1,125 @@
+.footer {
+  background: var(--ink);
+  color: var(--linen);
+  padding: 18vh 1.5rem 0;
+  overflow: hidden;
+}
+
+.cta {
+  color: var(--linen); /* overrides the global Ink heading colour */
+  font-size: clamp(2.6rem, 11vw, 8rem);
+  max-width: 14ch;
+}
+
+/* the email has a short underline that grows to full width on hover */
+.email {
+  display: inline-block;
+  margin-top: 3rem;
+  padding-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 2.6rem);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--linen);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 35% 1px;
+  transition: background-size 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.email:hover { background-size: 100% 1px; }
+
+/* ---------- Columns ---------- */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 1.5rem;
+  margin-top: 14vh;
+}
+
+/* on a phone the address gets a full row */
+.col:first-child { grid-column: 1 / -1; }
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.col h3 {
+  margin-bottom: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.col p,
+.col a {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--sand);
+  text-decoration: none;
+  transition: color 0.4s ease;
+}
+.col a:hover { color: var(--linen); }
+
+/* ---------- Bottom bar ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14vh;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(250, 240, 230, 0.2);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+
+.top {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--linen);
+  background: none;
+  border: 0;
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+
+/* ---------- Giant wordmark ---------- */
+.markWrap { overflow: hidden; }
+
+.mark {
+  font-family: var(--font-display);
+  font-size: 25vw; /* adjust until it spans the width you want */
+  font-style: italic;
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--sand);
+  opacity: 0.9;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 768px) {
+  .footer { padding: 26vh 3rem 0; }
+
+  .columns {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 2rem;
+    margin-top: 20vh;
+  }
+
+  .col:nth-child(1) { grid-column: 1 / 5; }
+  .col:nth-child(2) { grid-column: 6 / 9; }
+  .col:nth-child(3) { grid-column: 10 / 13; }
+}

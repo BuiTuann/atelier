@@ -1,0 +1,186 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--linen);
+  visibility: hidden; /* GSAP reveals it once starting states are set: no flash */
+}
+
+/* ---------- Image layer ---------- */
+/* Taller than the hero so the scroll parallax never exposes an empty edge */
+.stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -15%;
+  height: 115%;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.img { object-fit: cover; }
+
+/* flat tint so linen text stays readable on any photo */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 23, 28, 0.4);
+}
+
+/* ---------- Text layer ---------- */
+.content {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.75rem;
+  padding: 7rem 1.5rem 1.5rem;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.headline {
+  color: var(--linen); /* overrides the global Ink heading colour */
+  font-size: clamp(3rem, 14vw, 6rem);
+  max-width: 10ch;
+}
+
+/* every service sits in the same grid cell, so the box never changes height */
+.infos {
+  display: grid;
+  width: 100%;
+  max-width: 26rem;
+}
+.info { grid-area: 1 / 1; }
+
+.kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.title {
+  color: var(--linen);
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  margin-bottom: 0.9rem;
+}
+
+.text {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--sand);
+}
+
+/* link with the same draw-in underline as the header */
+.cta {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--linen);
+  text-decoration: none;
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta:hover::after { transform: scaleX(0.35); }
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(250, 240, 230, 0.35);
+}
+
+.btn {
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--linen);
+  background: none;
+  border: 0;
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+/* arrows nudge in their direction on hover */
+.btn span {
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.prev:hover span { transform: translateX(-6px); }
+.next:hover span { transform: translateX(6px); }
+
+.track {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: rgba(250, 240, 230, 0.3);
+}
+.bar {
+  position: absolute;
+  inset: 0;
+  background: var(--linen);
+}
+
+.count {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+.header {
+  /* ...keep everything else... */
+  color: var(--linen);
+  mix-blend-mode: difference; /* light over dark photos, dark over linen */
+}
+
+.logo    { color: inherit; /* was var(--ink) */ }
+.link    { color: inherit; /* was var(--charcoal) */ }
+.link::after { background: currentColor; /* was var(--taupe) */ }
+.trigger { color: inherit; /* was var(--ink) */ }
+/* ---------- Desktop: asymmetric layout ---------- */
+@media (min-width: 768px) {
+  .content { padding: 8rem 3rem 2rem; }
+
+  .row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .headline { font-size: clamp(4rem, 11vw, 11rem); }
+}
