@@ -6,6 +6,7 @@ import { getLenis } from "@/lib/lenis";
 import styles from "./Header.module.css";
 import TransitionLink from "@/components/Transition/TransitionLink";
 const links = [
+  { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },

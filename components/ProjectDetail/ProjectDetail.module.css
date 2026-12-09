@@ -1,0 +1,297 @@
+.page { background: var(--linen); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--ink); /* shows briefly while the photo wipes in */
+  color: var(--linen);
+}
+
+/* starts fully clipped so there is no flash before the intro plays */
+.heroFrame {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0% 0% 0%);
+}
+
+/* Two separate layers so the two transforms never fight:
+   heroParallax moves on scroll, heroImgWrap does the zoom-out intro */
+.heroParallax {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -15%;
+  height: 115%;
+  will-change: transform;
+}
+.heroImgWrap {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.heroImg { object-fit: cover; }
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 23, 28, 0.4);
+}
+
+.heroText {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 7rem 1.5rem 2rem;
+  visibility: hidden; /* GSAP reveals it once the title is split */
+}
+
+.kicker,
+.scroll {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--linen);
+  font-size: clamp(3.2rem, 15vw, 12rem);
+  max-width: 10ch;
+}
+
+/* ---------- Facts ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 1.5rem;
+  margin: 0;
+  padding: 3rem 1.5rem;
+  border-bottom: 1px solid var(--taupe);
+}
+
+.fact dt {
+  margin-bottom: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+.fact dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--charcoal);
+}
+
+/* ---------- Overview ---------- */
+.overview {
+  padding: 16vh 1.5rem;
+}
+
+.lead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 7vw, 4.25rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.body {
+  margin-top: 8vh;
+  max-width: 30rem;
+}
+.body p {
+  margin: 0 0 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--charcoal);
+}
+
+/* ---------- Gallery (mobile: one column, zig-zag) ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 12vh;
+  padding: 0 1.5rem 18vh;
+}
+
+.shot { margin: 0; }
+.shot:nth-child(even) { width: 82%; margin-left: auto; }
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--sand);
+  aspect-ratio: 4 / 5;
+}
+.full .frame,
+.inset .frame { aspect-ratio: 4 / 3; }
+
+.parallax {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10%;
+  height: 120%;
+  will-change: transform;
+}
+.img { object-fit: cover; }
+
+.cap {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--charcoal);
+}
+.cap span {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--taupe);
+}
+
+/* ---------- Materials ---------- */
+.materials {
+  background: var(--sand);
+  padding: 16vh 1.5rem;
+}
+
+.label {
+  margin: 0 0 3rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--taupe);
+}
+
+.row {
+  position: relative;
+  padding: 1.5rem 0;
+}
+
+.rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--taupe);
+}
+
+.rowContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.matName {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 7vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.matNote {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+/* ---------- Back link ---------- */
+.back { padding: 18vh 1.5rem; }
+
+.backLink {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 11vw, 8rem);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.5s ease;
+}
+.backLink:hover { color: var(--taupe); }
+
+/* ---------- Desktop ---------- */
+@media (min-width: 768px) {
+  .heroText {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 8rem 3rem 2.5rem;
+  }
+  /* kicker sits above the title on desktop, scroll hint stays bottom-right */
+  .heroText .kicker {
+    position: absolute;
+    top: auto;
+    bottom: calc(2.5rem + clamp(3.2rem, 15vw, 12rem) * 0.95 + 1.5rem);
+    left: 3rem;
+  }
+
+  .facts {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+    padding: 3.5rem 3rem;
+  }
+
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 2rem;
+    padding: 24vh 3rem;
+  }
+  .lead { grid-column: 1 / 11; max-width: 22ch; margin-left: 8.33%; }
+  .body { grid-column: 7 / 13; margin-top: 14vh; }
+
+  .gallery {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 2rem;
+    row-gap: 10vw;
+    align-items: start;
+    padding: 0 3rem 24vh;
+  }
+  .shot:nth-child(even) { width: auto; margin-left: 0; }
+
+  .full   { grid-column: 1 / 13; }
+  .left   { grid-column: 1 / 7; }
+  .right  { grid-column: 8 / 13; margin-top: 12vw; }
+  .inset  { grid-column: 3 / 12; }
+  .narrow { grid-column: 5 / 10; }
+
+  .full .frame   { aspect-ratio: 21 / 9; }
+  .narrow .frame { aspect-ratio: 3 / 4; }
+
+  .materials { padding: 22vh 3rem; }
+  .rowContent {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .row { padding: 2rem 0; }
+  .matNote { max-width: 24rem; text-align: right; }
+
+  .back { padding: 24vh 3rem; }
+}

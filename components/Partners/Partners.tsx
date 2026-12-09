@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import SplitType from "split-type";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { partners } from "@/components/Stuff/partners";
+import { clients } from "@/components/Stuff/partners";
 import styles from "./Partners.module.css";
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
@@ -80,31 +80,31 @@ export default function Partners() {
     };
   }, []);
 
-  return (
-    <section ref={root} className={styles.section} aria-labelledby="partners-title">
-      <div className={styles.head}>
-        <h2 id="partners-title" className={styles.heading} data-heading>
-          Makers we trust
-        </h2>
-        <p className={styles.intro} data-intro>
-          Good rooms depend on good hands. These are the workshops and
-          suppliers we return to, project after project.
-        </p>
-      </div>
+return (
+  <section ref={root} className={styles.section} aria-labelledby="partners-title">
+    <div className={styles.head}>
+      <h2 id="partners-title" className={styles.heading} data-heading>
+        Trusted by
+      </h2>
+      <p className={styles.intro} data-intro>
+        Hotels, developers and workplaces that have trusted us with their
+        spaces, and keep coming back.
+      </p>
+    </div>
 
-      <ul className={styles.list}>
-        {partners.map((p, i) => (
-          <li key={p.name} className={styles.row} data-row>
-            <div className={styles.rule} data-line />
-            <div className={styles.content} data-content>
-              <span className={styles.num}>{pad(i)}</span>
-              <span className={styles.name}>{p.name}</span>
-              <span className={styles.craft}>{p.craft}</span>
-              <span className={styles.place}>{p.place}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+    <ul className={styles.list}>
+      {clients.map((c, i) => (
+        <li key={c.name} className={styles.row} data-row>
+          <div className={styles.rule} data-line />
+          <div className={styles.content} data-content>
+            <span className={styles.num}>{pad(i)}</span>
+            <span className={styles.name}>{c.name}</span>
+            <span className={styles.craft}>{c.work}</span>
+            <span className={styles.place}>{c.year}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 }

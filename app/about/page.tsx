@@ -1,12 +1,15 @@
-import About from "@/components/About/About";
+import AboutPage from "@/components/AboutPage/AboutPage";
 import Partners from "@/components/Partners/Partners";
 
-export const metadata = { title: "About — Atelier" };
+export const metadata = {
+  title: "About — Atelier",
+  description: "Atelier is an independent interior design studio in Hanoi.",
+};
 
-export default function AboutPage() {
+export default function Page() {
   return (
     <>
-      <About />
+      <AboutPage />
       <Partners />
     </>
   );

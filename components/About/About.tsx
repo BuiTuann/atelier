@@ -139,7 +139,7 @@ export default function About() {
         <div className={styles.frame} data-frame>
           <div className={styles.parallax} data-img>
             <Image
-              src="/images/about.jpg"
+              src="/About/person1.jpg"
               alt="Studio materials laid out on an oak table"
               fill
               sizes="(min-width: 768px) 40vw, 100vw"

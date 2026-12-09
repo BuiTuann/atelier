@@ -1,15 +1,15 @@
-export type Partner = {
+export type Client = {
   name: string;
-  craft: string;
-  place: string;
+  work: string; // what the studio did for them
+  year: string;
 };
 
-// Placeholder names: replace with your real makers and suppliers.
-export const partners: Partner[] = [
-  { name: "Lam Stone Works", craft: "Natural stone", place: "Da Nang" },
-  { name: "Bat Trang Atelier", craft: "Ceramics & tiles", place: "Hanoi" },
-  { name: "Hoi An Loom", craft: "Linen & textiles", place: "Hoi An" },
-  { name: "Northern Timber Co.", craft: "Oak & walnut", place: "Hanoi" },
-  { name: "Saigon Brass", craft: "Lighting & hardware", place: "Ho Chi Minh City" },
-  { name: "Hue Lacquer House", craft: "Lacquer & finishes", place: "Hue" },
+// Mockup only: well-known companies used as stand-ins.
+export const clients: Client[] = [
+  { name: "Six Senses", work: "Villa interiors", year: "2025" },
+  { name: "Marriott", work: "Lobby & lounge redesign", year: "2025" },
+  { name: "Vinhomes", work: "Show apartment suites", year: "2024" },
+  { name: "Techcombank", work: "Flagship branch & workplace", year: "2024" },
+  { name: "Grab", work: "Regional office fit-out", year: "2023" },
+  { name: "Samsung Vietnam", work: "Experience store interiors", year: "2023" },
 ];

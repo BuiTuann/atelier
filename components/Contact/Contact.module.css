@@ -1,0 +1,277 @@
+.page {
+  background: var(--linen);
+  padding: 11rem 1.5rem 16vh;
+}
+
+.label {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+/* ---------- Header ---------- */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 12vh;
+}
+
+.heading {
+  font-size: clamp(3.2rem, 14vw, 11rem);
+  max-width: 10ch;
+  visibility: hidden; /* GSAP reveals it after the split */
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10vh;
+}
+
+/* ---------- Details ---------- */
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.dTitle {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.details p,
+.details a {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+/* underline grows on hover */
+.details a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.details a:hover { background-size: 100% 1px; }
+
+/* ---------- Form ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.pair {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.field label,
+.group legend {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+.field label { margin-bottom: 0.5rem; }
+
+.field input,
+.field textarea {
+  font: inherit;
+  font-size: 1.15rem; /* 16px or more stops iOS zooming in on focus */
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(139, 125, 107, 0.5);
+  border-radius: 0;
+  padding: 0.6rem 0;
+  outline: none;
+}
+.field textarea { resize: vertical; min-height: 7rem; line-height: 1.6; }
+.field input::placeholder,
+.field textarea::placeholder { color: rgba(54, 69, 79, 0.4); }
+
+/* micro-interaction: an Ink line draws across the field on focus */
+.field::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.field:focus-within::after { transform: scaleX(1); }
+
+/* ---------- Chips (radio buttons that look like labels) ---------- */
+.group { border: 0; margin: 0; padding: 0; min-width: 0; }
+.group legend { padding: 0; margin-bottom: 1rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.chip { position: relative; cursor: pointer; }
+
+/* the real radio sits invisibly over the chip: still focusable and accessible */
+.chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: block;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--taupe);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+.chip:hover span { border-color: var(--ink); }
+.chip input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--linen);
+}
+.chip input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Consent, honeypot, errors ---------- */
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--charcoal);
+  cursor: pointer;
+}
+.consent input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
+  accent-color: var(--ink);
+}
+
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.error {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* ---------- Submit ---------- */
+.submit {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 2rem;
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--linen);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+.submit:hover:not(:disabled) { background: transparent; color: var(--ink); }
+.submit:disabled { opacity: 0.6; cursor: progress; }
+.submit span { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.submit:hover:not(:disabled) span { transform: translateX(6px); }
+
+/* ---------- Thank-you panel ---------- */
+.sent { padding: 2rem 0; }
+.sentTitle {
+  margin: 1rem 0 1.5rem;
+  font-size: clamp(2.4rem, 9vw, 5rem);
+  max-width: 12ch;
+}
+.sentText {
+  margin: 0 0 2.5rem;
+  max-width: 26rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--charcoal);
+}
+.again {
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  padding: 0 0 4px;
+  cursor: pointer;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 768px) {
+  .page { padding: 14rem 3rem 22vh; }
+
+  .head {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 2rem;
+    margin-bottom: 16vh;
+  }
+  .head .label { grid-column: 1 / -1; }
+  .heading { grid-column: 1 / 10; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  /* the details stay in view while the long form scrolls past */
+  .details {
+    grid-column: 1 / 5;
+    position: sticky;
+    top: 8rem;
+  }
+  .formWrap { grid-column: 6 / 13; }
+
+  .pair { flex-direction: row; gap: 2rem; }
+  .pair > * { flex: 1; min-width: 0; }
+}

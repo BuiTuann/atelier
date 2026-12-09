@@ -6,8 +6,11 @@ export type Project = {
   year: string;
   image: string;
   alt: string;
-  href: string; // written by hand, points at a real folder in app/projects/
+  href: string;
 };
+
+// Every project links to the same example page for now.
+const EXAMPLE = "/projects/example";
 
 export const projects: Project[] = [
   {
@@ -16,9 +19,9 @@ export const projects: Project[] = [
     type: "Residential",
     location: "Hanoi",
     year: "2026",
-    image: "/images/project-1.jpg",
+    image: "/Projects/project4.jpg",
     alt: "A loft living room with oak floors and tall windows",
-    href: "/projects/hanoi-loft",
+    href: EXAMPLE,
   },
   {
     id: "villa-nine",
@@ -26,9 +29,9 @@ export const projects: Project[] = [
     type: "Residential",
     location: "Da Nang",
     year: "2025",
-    image: "/images/project-2.jpg",
+    image: "/Projects/project3.jpg",
     alt: "A villa terrace with linen furniture and stone flooring",
-    href: "/projects/villa-nine",
+    href: EXAMPLE,
   },
   {
     id: "the-tea-house",
@@ -36,9 +39,9 @@ export const projects: Project[] = [
     type: "Hospitality",
     location: "Hanoi",
     year: "2025",
-    image: "/images/project-3.jpg",
+    image: "/Projects/project2.jpg",
     alt: "A quiet tea room with low timber seating",
-    href: "/projects/the-tea-house",
+    href: EXAMPLE,
   },
   {
     id: "studio-k",
@@ -46,9 +49,9 @@ export const projects: Project[] = [
     type: "Workplace",
     location: "Ho Chi Minh City",
     year: "2024",
-    image: "/images/project-4.jpg",
+    image: "/Projects/project1.jpg",
     alt: "An open studio with long oak desks and soft daylight",
-    href: "/projects/studio-k",
+    href: EXAMPLE,
   },
   {
     id: "west-lake-residence",
@@ -56,18 +59,8 @@ export const projects: Project[] = [
     type: "Residential",
     location: "Hanoi",
     year: "2024",
-    image: "/images/project-5.jpg",
+    image: "/Projects/project5.jpg",
     alt: "A bedroom with a built-in wardrobe and a lake view",
-    href: "/projects/west-lake-residence",
-  },
-  {
-    id: "maison-oak",
-    title: "Maison Oak",
-    type: "Joinery",
-    location: "Hue",
-    year: "2023",
-    image: "/images/project-6.jpg",
-    alt: "A kitchen with bespoke oak cabinetry and brass details",
-    href: "/projects/maison-oak",
+    href: EXAMPLE,
   },
 ];
